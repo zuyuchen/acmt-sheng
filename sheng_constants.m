@@ -12,8 +12,10 @@ c.fs       = 48000;                    % sample rate (Hz)
 
 % acmt model options
 c.lossType  = 1;                           % sectionLosses: 1 = standard TMM boundary-layer losses
-c.radType   = 'unflanged-silva-noncausal'; % radiation: open top end of the pipe
-c.holeModel = 'Lefebvre2012';              % tmmTonehole model for the finger hole ('Kuang2016' = Kuang Eqs. 14-15)
+c.radType   = 'kuang';      % open top end: 'kuang' = Kuang's Z_L (text after Eq. 8), or any acmt radiation.m type,
+                            % e.g. 'unflanged-silva-noncausal'
+c.holeModel = 'Kuang2016';  % finger hole: 'Kuang2016' = Kuang Eqs. 14-15 as printed, or an acmt tmmTonehole
+                            % model, e.g. 'Lefebvre2012'
 
 % reed (Hikichi Table II)
 c.reed.L      = 10e-3;     % length (m)

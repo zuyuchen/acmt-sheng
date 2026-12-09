@@ -74,10 +74,17 @@ set(0, 'defaultfigurevisible', 'off');
 fz = linspace(50, 4000, 8000);
 h = figure('Position', [0 0 1200 400]);
 subplot(1, 2, 1);
+hz = zeros(1, 3);  k = 0;
 for nm = {'P1', 'P2', 'P3'}
-    semilogy(fz, abs(pipe_response(M.pipe.(nm{1}), fz)) / M.Z0, 'Color', col.(nm{1}), 'LineWidth', 1.3); hold on;
+    k = k + 1;  zz = abs(pipe_response(M.pipe.(nm{1}), fz)) / M.Z0;
+    hz(k) = semilogy(fz, zz, 'Color', col.(nm{1}), 'LineWidth', 1.3); hold on;
+    if k == 1, [fpk, hpk] = peaks3(fz, zz, 10); end
 end
-xlabel('Frequency (Hz)'); ylabel('|Z_{in}| / Z_0'); title('Input impedance'); legend('P1', 'P2', 'P3'); grid on;
+f0P1 = res.P1.f0(j1000);
+hm = mark_frequencies(f0P1, c.reed.fr, fpk, hpk, [0.05 300], 4000);
+xlabel('Frequency (Hz)'); ylabel('|Z_{in}| / Z_0'); title('Input impedance');
+legend([hz hm], {'P1', 'P2', 'P3', 'pipe resonances (P1)', sprintf('f_0 = %.1f Hz (P1, 1000 Pa)', f0P1), ...
+       'harmonics of f_0', sprintf('reed f_r = %.0f Hz', c.reed.fr)}, 'Location', 'southwest', 'FontSize', 8);
 subplot(1, 2, 2);
 t = (0:numel(M.refl.P1)-1) / fs * 1e3;
 for i = 1:numel(names)
