@@ -27,6 +27,7 @@ c.reed.fr     = 470;       % natural frequency (Hz)
 c.reed.rho_r  = 8e3;       % brass density (kg/m^3)
 c.reed.alpha_m = 0;        % additional mass rate
 c.reed.Cc     = 0.61;      % flow contraction coefficient
+c.reed.x0     = 0;         % initial (rest) displacement of the tip; Hikichi assumes 0 for the sho
 
 % pipe
 c.fp   = 353;              % target first input-impedance peak (Hz): Hikichi's "ichi" pipe

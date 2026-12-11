@@ -67,8 +67,8 @@ W.setInputEnd(1);</pre></li>
 <li><b>Compare with the convolution simulator</b> as for P1 and P2: impedance, reflection function, flow harmonics and pitch across pressures, and timing.</li>
 </ol>
 
-<h2>2. Far-field radiation instead of pressure at the opening</h2>
-<p>Following Kuang’s Eq. 17, the radiated signal is the pressure in the pipe at the opening. What a listener hears is the far field, which for a small opening is close to a monopole driven by the flow out of it: \(p_{far}\approx j\omega\rho\,U_{open}/(4\pi d)\) at distance \(d\). The opening flow is \(U_{slot}=P_{slot}/Z_s\) for P3 and \(U_{end}=P_{end}/Z_L\) for P1 and P2. Because \(Z_s\) and \(Z_L\) differ, the size of the slot’s effect on the radiated spectrum may change. This is a small change to <code>pipe_response.m</code> and <code>radiate.m</code>, and the comparison could include the leak through the open top in P3.</p>
+<h2>2. Radiation of the slot above 4 kHz</h2>
+<p>Kuang’s output, the pressure at the slot, matches the far field of the slot treated as a compact, mass-like monopole, \(p_{far}\propto j\omega\rho\,U_{slot}\) (within 0.4 dB per harmonic in our model). That treatment assumes the opening is small compared with the wavelength. The slot is 24 mm long, and \(k\) times its half-length reaches 1 near 4.8 kHz, so above about 4 kHz, where the slot’s effect on the spectrum lies, it is no longer compact; its aspect ratio of 4.8 also makes it unlike the round toneholes the length corrections were developed for. A finite-element or boundary-element model of the slot and the 5 cm of pipe above it, as Rucz et al. (2015) did for organ-pipe tuning slots, would give its radiation impedance and directivity, including interference with the sound leaving the open top.</p>
 
 <h2>3. A cleaner attack-time measure</h2>
 <p>The 5 ms RMS window does not hold a whole number of periods, so the envelope keeps a ±3 % ripple and the 90 % crossing can move by one period (2.09 ms). Setting the window to a whole number of periods, for example \(4/f_0\approx8.4\) ms, or smoothing the envelope with a low-pass, would remove it. The P0 lead (1–3.5 ms) should survive; the small differences between P1, P2 and P3 may not.</p>
@@ -76,7 +76,8 @@ W.setInputEnd(1);</pre></li>
 <h2>4. The reed and flow model</h2>
 <ul>
 <li><b>State-space form.</b> The reed is a linear oscillator, so it can be written as \(\dot{\mathbf s}=A\mathbf s+B\,\Delta p\) with \(\mathbf s=[x,\dot x]\) and discretized exactly, instead of by centred finite differences. The flow equation is a static nonlinearity in the loop between reed and pipe, and the delay-free loop it creates can be solved per sample in closed form (as now), with the K-method (Borin, De Poli and Rocchesso 2000), or by Newton iteration. Linearizing the model around rest would give the oscillation threshold and frequency from its eigenvalues.</li>
-<li><b>Flow inertia.</b> Restoring the inertia term of Kuang’s Eq. 4 makes the flow a third state; the per-sample equation then needs an iterative solve, which the state-space form accommodates directly.</li>
+<li><b>Flow inertia.</b> Restoring the inertia term of Kuang’s Eq. 4 makes the flow a third state; the per-sample equation then needs an iterative solve, which the state-space form accommodates directly. Adachi et al. (2026) found the term almost negligible for the harmonica; whether that holds for the symmetric mouth-organ reed is worth checking.</li>
+<li><b>Reed offset.</b> The rest offset \(x_0\) moves the flow from even-harmonic (symmetric, mouth-organ) to odd-harmonic (asymmetric, harmonica and accordion) character. Measuring how closely real sheng reeds rest in their plates, and comparing simulated and recorded spectra, would show how symmetric they are in practice.</li>
 <li><b>Slit area.</b> The two-term estimate \(S(x)\), with its fixed 0.4 factor, clearance \(b\) and contraction coefficient \(C_c\), could be improved, for example from the reed’s mode shape or from measurements.</li>
 </ul>
 

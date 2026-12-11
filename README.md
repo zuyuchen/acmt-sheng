@@ -20,6 +20,7 @@ check_against_acmt   % checks the TMM cascade against acmt's tmm.m (P1, P2, open
 plot_zin             % |Zin| of P1-P3 with f_r and harmonics of the simulated f0 marked, r(t) of P0-P3 -> zin_comparison.png
 run_all              % pressure sweep for P0-P3: results table, figures/, audio/, results.mat
 run_dwg_check        % acmt dwg-class waveguides of P1 and P2, checked against the convolution simulator
+run_brightness_tests % reed offset x0: spectra and harmonic-by-harmonic onset of P1 and P3 -> fig9, fig10, audio/tests
 example_single_note  % one note with Kuang's pipe (P3) at 1000 Pa
 ```
 
